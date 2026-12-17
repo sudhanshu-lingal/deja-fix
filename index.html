@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f5" />
+    <meta name="description" content="Incident Echo remembers what fixed production incidents and helps teams respond with evidence." />
+    <title>Incident Echo — Response console</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/agent-brief.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" data-action="go" data-view="live" aria-label="Incident Echo home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M4 21h8l4-11 8 20 4-11h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.5" opacity=".45"/></svg>
+          </span>
+          <span><strong>incident echo</strong><small>RESPONSE CONSOLE</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <button class="workspace-switch" data-action="workspace" type="button">
+          <span class="workspace-avatar">N</span>
+          <span class="workspace-copy"><strong>Northstar Labs</strong><small>Engineering · 12 members</small></span>
+          <span class="chevron">⌄</span>
+        </button>
+
+        <div class="nav-label">OPERATIONS</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-action="go" data-view="live"><span class="nav-icon">◉</span><span>Live incidents</span><span id="open-count" class="nav-count">—</span></button>
+          <button class="nav-link" data-action="go" data-view="history"><span class="nav-icon">◷</span><span>Incident history</span></button>
+          <button class="nav-link" data-action="go" data-view="runbooks"><span class="nav-icon">▤</span><span>Runbooks</span></button>
+          <button class="nav-link" data-action="go" data-view="memory"><span class="nav-icon">✳</span><span>Team memory</span><span class="nav-new">NEW</span></button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="nav-label">ON CALL NOW</div>
+        <div class="oncall-card">
+          <div class="avatar-stack"><span class="avatar avatar-purple">MP</span><span class="avatar avatar-blue">DS</span><span class="avatar avatar-gold">IC</span></div>
+          <div><strong>Platform rotation</strong><small>Maya · primary</small></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="sidebar-footer">
+          <div class="hindsight-mark"><span>H</span><div><strong>Powered by Hindsight</strong><small>Memory that gets better</small></div></div>
+          <button class="help-link" data-action="help">? &nbsp; How this works</button>
+          <div class="user-row"><span class="avatar avatar-user">MP</span><div><strong>Maya Patel</strong><small>Incident commander</small></div><button class="more-button" aria-label="Account menu">···</button></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Northstar Labs</span><span class="slash">/</span><strong id="page-title">Live incidents</strong></div>
+          <div class="top-actions">
+            <div id="memory-status" class="memory-status"><i></i><span>Connecting memory</span></div>
+            <button class="icon-button search-shortcut" data-action="focus-search" aria-label="Search incidents">⌕ <kbd>⌘ K</kbd></button>
+            <button class="help-round" data-action="help" aria-label="Help">?</button>
+          </div>
+        </header>
+
+        <section class="content-area">
+          <div id="view-root" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </body>
+</html>

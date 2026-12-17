@@ -1,0 +1,16 @@
+{
+  "name": "incident-echo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Incident response agent that learns from operational postmortems with Hindsight memory.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "@vectorize-io/hindsight-client": "^1.3.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
